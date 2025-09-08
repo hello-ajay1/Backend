@@ -8,9 +8,6 @@ const businessSchema = new mongoose.Schema({
   phone: { type: String, required: true },
   email: { type: String, required: true },
   website: { type: String },
-<<<<<<< HEAD
-  image: { type: String },
-=======
   image: { type: String }, // Legacy field - kept for backward compatibility
   images: { 
     type: [String], 
@@ -37,7 +34,6 @@ const businessSchema = new mongoose.Schema({
       message: 'Material images must be valid URLs or paths'
     }
   }, // Array of material images
->>>>>>> 8184d6a (Updated backend code)
   isBlocked: { type: Boolean, default: false },
   isApproved: { type: Boolean, default: false },
   createdAt: {
