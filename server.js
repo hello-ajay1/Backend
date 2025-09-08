@@ -27,27 +27,18 @@ const businessRoutes = require('./routes/bussinessRoutes');
 const userRoutes = require('./routes/userRoutes');
 const reviewRoutes = require('./routes/reviewRoutes');
 const feedbackRoutes = require('./routes/feedbackRoutes');
-<<<<<<< HEAD
 
-// ✅ Setup API Routes
-app.use('/api/messages', messageRoutes);
-app.use('/api/bussiness', businessRoutes);
-app.use('/api/users', userRoutes);
-app.use('/api/reviews', reviewRoutes);
-app.use('/api/feedback', feedbackRoutes);
-=======
 const uploadRoutes = require('./routes/uploadRoutes');
 
-// ✅ Setup API Routes
+// Setup API Routes
 app.use('/api/messages', messageRoutes);
-app.use('/api/business', businessRoutes); // Fixed spelling from 'bussiness' to 'business'
-app.use('/api/bussiness', businessRoutes); // Keep old route for backward compatibility
+app.use('/api/business', businessRoutes); 
+app.use('/api/bussiness', businessRoutes); 
 app.use('/api/users', userRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/feedback', feedbackRoutes);
 app.use('/api/upload', uploadRoutes);
-app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // To serve uploaded images
->>>>>>> 8184d6a (Updated backend code)
+app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); 
 
 // ✅ Default Route
 app.get('/', (req, res) => {
@@ -56,9 +47,6 @@ app.get('/', (req, res) => {
 
 // ✅ Ping Route for uptime checks
 app.get('/ping', (req, res) => {
-<<<<<<< HEAD
-  res.status(200).send('pong');
-=======
   res.status(200).json({ status: 'ok', message: 'pong' });
 });
 
@@ -85,7 +73,6 @@ app.use('*', (req, res) => {
     error: 'Route not found',
     message: `Cannot ${req.method} ${req.originalUrl}`
   });
->>>>>>> 8184d6a (Updated backend code)
 });
 
 // ✅ Start the server
